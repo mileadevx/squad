@@ -17,7 +17,7 @@ jobs:
   # ---------------------------------------------------------------------------
   create-release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
       version: ${{ steps.tag.outputs.version }}
@@ -175,7 +175,7 @@ jobs:
   # ---------------------------------------------------------------------------
   checksums:
     name: SHA256 Checksums
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [create-release, build]
 
     steps:
@@ -208,7 +208,7 @@ jobs:
   # ---------------------------------------------------------------------------
   publish-release:
     name: Publish Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [create-release, checksums]
 
     steps:
@@ -225,7 +225,7 @@ jobs:
   # ---------------------------------------------------------------------------
   publish-crate:
     name: Publish to crates.io
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: publish-release
     steps:
       - uses: actions/checkout@v4
@@ -241,7 +241,7 @@ jobs:
   # ---------------------------------------------------------------------------
   update-homebrew:
     name: Update Homebrew Tap
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [create-release, publish-release]
     steps:
       - name: Trigger Homebrew tap update
