@@ -76,7 +76,7 @@ jobs:
 
           # Linux x86_64 static (musl) — use cross for Docker-based build
           - target: x86_64-unknown-linux-musl
-            os: ubuntu-latest
+            os: self-hosted
             use-cross: true
             archive-format: tar.gz
 
